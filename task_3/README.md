@@ -3,8 +3,16 @@
 - .gitignore
 - readme.md
 - package.json без зависимостей
+- types.ts (все типы)
+- pricing.ts (formatPrice, discountPercent)
+- cart.ts (кроме removeLine, countItems, чтобы хоть что-то было красиво)
+- order.ts (nextOrderNumber)
+- validation.ts	 (hasErrors)
+- тесты для discountPercent, clampQuantity, removeLine, countItems, setLineQuantity
 
 ИИ:
 - tsconfig.json 
 - vite.config.ts 
 - eslint.config.js
+- скелет домена, определение пула функций
+- оставшиеся тесты

@@ -24,7 +24,6 @@ export const EMPTY_FORM: FormValues = {
   comment: '',
 };
 
-// Возвращает номер вида +79991234567 или null, если номер не российский
 export function normalizePhone(raw: string): string | null {
   if (!/^[\d\s()+-]+$/.test(raw)) return null;
   const digits = raw.replace(/\D/g, '');
@@ -47,7 +46,7 @@ export function validateForm(values: FormValues): FormErrors {
     errors.email = 'Введите корректный email';
   }
   if (normalizePhone(values.phone.trim()) === null) {
-    errors.phone = 'Введите российский номер, например +7 (999) 123-45-67';
+    errors.phone = 'Введите российский номер, например +7 (995) 123-45-67';
   }
   if (values.method === 'delivery') {
     if (values.city.trim() === '') errors.city = 'Укажите город';

@@ -4,10 +4,13 @@ import { normalizePhone } from './validation';
 import type { FormValues } from './validation';
 
 export function nextOrderNumber(orders: Order[]): number {
-  return orders.reduce((max, order) => Math.max(max, order.number), 0) + 1;
+  let max = 0;
+  for (const order of orders) {
+    if (order.number > max) max = order.number;
+  }
+  return max + 1;
 }
 
-// Собирает заказ-снимок: цены и данные книг копируются, дальше от каталога не зависят
 export function buildOrder(
   values: FormValues,
   summary: CartSummary,

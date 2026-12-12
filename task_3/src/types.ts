@@ -15,7 +15,10 @@ export type Book = {
   cover: string;
 };
 
-export type CartLine = { productId: string; quantity: number };
+export type CartLine = {
+  productId: string;
+  quantity: number
+};
 
 export type DeliveryMethod = 'pickup' | 'delivery';
 

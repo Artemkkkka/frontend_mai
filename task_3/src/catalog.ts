@@ -58,19 +58,31 @@ export function filtersToParams(filters: CatalogFilters): URLSearchParams {
 }
 
 export function filterBooks(books: Book[], filters: CatalogFilters): Book[] {
-  const q = filters.query.trim().toLowerCase();
-  return books.filter((book) => {
-    if (q !== '' && !book.title.toLowerCase().includes(q) && !book.author.toLowerCase().includes(q)) {
-      return false;
+  const query = filters.query.trim().toLowerCase();
+  const result: Book[] = [];
+
+  for (const book of books) {
+    if (query !== '') {
+      const inTitle = book.title.toLowerCase().includes(query);
+      const inAuthor = book.author.toLowerCase().includes(query);
+      if (!inTitle && !inAuthor) continue;
     }
-    if (filters.genres.length > 0 && !book.genres.some((g) => filters.genres.includes(g))) {
-      return false;
+
+    if (filters.genres.length > 0) {
+      let genreMatches = false;
+      for (const genre of book.genres) {
+        if (filters.genres.includes(genre)) genreMatches = true;
+      }
+      if (!genreMatches) continue;
     }
-    if (filters.minPrice !== null && book.price < filters.minPrice) return false;
-    if (filters.maxPrice !== null && book.price > filters.maxPrice) return false;
-    if (filters.onlyInStock && !book.inStock) return false;
-    return true;
-  });
+
+    if (filters.minPrice !== null && book.price < filters.minPrice) continue;
+    if (filters.maxPrice !== null && book.price > filters.maxPrice) continue;
+    if (filters.onlyInStock && !book.inStock) continue;
+
+    result.push(book);
+  }
+  return result;
 }
 
 export function sortBooks(books: Book[], sort: SortKey): Book[] {

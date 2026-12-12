@@ -3,25 +3,39 @@ import type { Book, CartLine } from './types';
 
 export function clampQuantity(quantity: number): number {
   if (!Number.isFinite(quantity)) return 1;
-  return Math.min(MAX_QUANTITY, Math.max(1, Math.floor(quantity)));
+  let result = Math.floor(quantity);
+  if (result < 1) result = 1;
+  if (result > MAX_QUANTITY) result = MAX_QUANTITY;
+  return result;
 }
 
 export function addToCart(lines: CartLine[], productId: string, quantity: number): CartLine[] {
-  const existing = lines.find((line) => line.productId === productId);
-  if (!existing) {
-    return [...lines, { productId, quantity: clampQuantity(quantity) }];
+  const result: CartLine[] = [];
+  let found = false;
+  for (const line of lines) {
+    if (line.productId === productId) {
+      result.push({ productId: line.productId, quantity: clampQuantity(line.quantity + quantity) });
+      found = true;
+    } else {
+      result.push(line);
+    }
   }
-  return lines.map((line) =>
-    line.productId === productId
-      ? { ...line, quantity: clampQuantity(line.quantity + quantity) }
-      : line,
-  );
+  if (!found) {
+    result.push({ productId, quantity: clampQuantity(quantity) });
+  }
+  return result;
 }
 
 export function setLineQuantity(lines: CartLine[], productId: string, quantity: number): CartLine[] {
-  return lines.map((line) =>
-    line.productId === productId ? { ...line, quantity: clampQuantity(quantity) } : line,
-  );
+  const result: CartLine[] = [];
+  for (const line of lines) {
+    if (line.productId === productId) {
+      result.push({ productId: line.productId, quantity: clampQuantity(quantity) });
+    } else {
+      result.push(line);
+    }
+  }
+  return result;
 }
 
 export function removeLine(lines: CartLine[], productId: string): CartLine[] {
@@ -32,7 +46,11 @@ export function countItems(lines: CartLine[]): number {
   return lines.reduce((sum, line) => sum + line.quantity, 0);
 }
 
-export type DetailedLine = { book: Book; quantity: number; sum: number };
+export type DetailedLine = {
+  book: Book;
+  quantity: number;
+  sum: number
+};
 
 export type CartSummary = {
   lines: DetailedLine[];
@@ -43,23 +61,37 @@ export type CartSummary = {
   hasUnavailable: boolean;
 };
 
-// Итоги считаются от актуальных цен каталога, в корзине хранятся только id и количество
+
+function findBook(books: Book[], id: string): Book | undefined {
+  for (const book of books) {
+    if (book.id === id) return book;
+  }
+  return undefined;
+}
+
 export function summarizeCart(lines: CartLine[], books: Book[]): CartSummary {
   const detailed: DetailedLine[] = [];
+  let count = 0;
+  let subtotal = 0
+  let total = 0;
+  let hasUnavailable = false;
+
   for (const line of lines) {
-    const book = books.find((b) => b.id === line.productId);
-    if (book) {
-      detailed.push({ book, quantity: line.quantity, sum: book.price * line.quantity });
+    const book = findBook(books, line.productId);
+    if (book === undefined) continue;
+
+    const sum = book.price * line.quantity;
+    detailed.push({ book, quantity: line.quantity, sum });
+
+    count += line.quantity;
+    total += sum;
+    if (book.oldPrice !== null) {
+      subtotal += book.oldPrice * line.quantity;
+    } else {
+      subtotal += book.price * line.quantity;
     }
+    if (!book.inStock) hasUnavailable = true;
   }
-  const subtotal = detailed.reduce((s, l) => s + (l.book.oldPrice ?? l.book.price) * l.quantity, 0);
-  const total = detailed.reduce((s, l) => s + l.sum, 0);
-  return {
-    lines: detailed,
-    count: detailed.reduce((s, l) => s + l.quantity, 0),
-    subtotal,
-    discount: subtotal - total,
-    total,
-    hasUnavailable: detailed.some((l) => !l.book.inStock),
-  };
+
+  return { lines: detailed, count, subtotal, discount: subtotal - total, total, hasUnavailable };
 }
