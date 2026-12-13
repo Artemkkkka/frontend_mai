@@ -28,7 +28,7 @@
 - Layout.tsx
 - CartContext.tsx
 
-
+Команды запуска:
 - Установка зависимостей ```npm install```
 - Запуск в режиме разработки ```npm run dev```
 
