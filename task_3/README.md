@@ -29,3 +29,4 @@
 - CartContext.tsx
 
 Запуск тестов ```npm test```
+Запуск приложения ```npm run dev```
