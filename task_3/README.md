@@ -11,6 +11,10 @@
 - тесты для discountPercent, clampQuantity, removeLine, countItems, setLineQuantity
 - storage/catalog.ts, storage/keys.ts
 - storage/storage.ts (isCartLine, isOrder, loadCart, loadOrders)
+- useDocumentTitle.ts
+- Message.tsx
+- NotFoundPage.tsx
+- App.tsx, main.tsx
 
 ИИ:
 - tsconfig.json 
@@ -20,5 +24,8 @@
 - оставшиеся тесты
 - books.json (наполнение примерами)
 - остаток storage/storage.ts
+- styles.css
+- Layout.tsx
+- CartContext.tsx
 
 Запуск тестов ```npm test```

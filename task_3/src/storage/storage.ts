@@ -2,7 +2,6 @@ import { clampQuantity } from '../domain/cart';
 import type { CartLine, Order } from '../domain/types';
 import { STORAGE_KEYS } from './keys';
 
-// Читает JSON из localStorage. Если ключа нет или JSON битый, возвращает null
 function readJson(key: string): unknown {
   try {
     const raw = localStorage.getItem(key);
@@ -17,11 +16,9 @@ function writeJson(key: string, value: unknown): void {
   try {
     localStorage.setItem(key, JSON.stringify(value));
   } catch {
-    // localStorage может быть недоступен, тогда просто не сохраняем
   }
 }
 
-// Проверяем по очереди: если что-то не так, сразу говорим «нет»
 function isCartLine(value: unknown): value is CartLine {
   if (typeof value !== 'object' || value === null) return false;
   if (!('productId' in value) || typeof value.productId !== 'string') return false;
