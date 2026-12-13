@@ -9,6 +9,8 @@
 - order.ts (nextOrderNumber)
 - validation.ts	 (hasErrors)
 - тесты для discountPercent, clampQuantity, removeLine, countItems, setLineQuantity
+- storage/catalog.ts, storage/keys.ts
+- storage/storage.ts (isCartLine, isOrder, loadCart, loadOrders)
 
 ИИ:
 - tsconfig.json 
@@ -16,5 +18,7 @@
 - eslint.config.js
 - скелет домена, определение пула функций
 - оставшиеся тесты
+- books.json (наполнение примерами)
+- остаток storage/storage.ts
 
 Запуск тестов ```npm test```
