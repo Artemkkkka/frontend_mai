@@ -1,5 +1,5 @@
-import { Message } from './Message';
-import { useDocumentTitle } from './useDocumentTitle';
+import { Message } from '../components/Message';
+import { useDocumentTitle } from '../useDocumentTitle';
 
 export function NotFoundPage() {
   useDocumentTitle('Страница не найдена');

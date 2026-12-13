@@ -15,7 +15,8 @@ function readJson(key: string): unknown {
 function writeJson(key: string, value: unknown): void {
   try {
     localStorage.setItem(key, JSON.stringify(value));
-  } catch {
+  } catch (error){
+    console.warn(`Не удалось сохранить "${key}" в localStorage`, error);
   }
 }
 

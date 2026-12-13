@@ -1,5 +1,5 @@
 import { Link, NavLink, Outlet } from 'react-router-dom';
-import { useCart } from './CartContext';
+import { useCart } from '../CartContext';
 
 export function Layout() {
   const { count } = useCart();

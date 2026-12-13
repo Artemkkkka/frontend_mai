@@ -28,5 +28,12 @@
 - Layout.tsx
 - CartContext.tsx
 
-Запуск тестов ```npm test```
-Запуск приложения ```npm run dev```
+
+- Установка зависимостей ```npm install```
+- Запуск в режиме разработки ```npm run dev```
+
+- Запуск тестов ```npm test```
+- Проверка линтеров ```npm run lint```
+- Проверка типов ```npx tsc --noEmit```
+- Проверка типов и сборка в dist ```npm run build```
+- Запуск приложения ```npx vite preview ```
